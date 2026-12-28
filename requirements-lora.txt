@@ -1,0 +1,7 @@
+# Tested version pins for reproducible CPU LoRA SFT
+transformers==4.46.3
+peft==0.13.2
+accelerate==1.1.1
+torch==2.5.1
+tokenizers==0.20.3
+safetensors==0.4.5
