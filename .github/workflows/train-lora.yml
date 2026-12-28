@@ -27,7 +27,7 @@ jobs:
       - name: Validate example dataset
         run: python -c "import json; x=[json.loads(l) for l in open('data/exemplo.jsonl',encoding='utf-8') if l.strip()]; assert x and all(isinstance(r.get('instruction'),str) and isinstance(r.get('response'),str) for r in x); print(len(x),'examples')"
       - name: Train adapter
-        run: python train_lora.py --data data/exemplo.jsonl --output-dir outputs/lora --max-steps '${{ inputs.max_steps }}' --max-samples '${{ inputs.max_samples }}' --max-length 128 --gradient-checkpointing
+        run: python train_lora.py/train_lora.py --data data/exemplo.jsonl --output-dir outputs/lora --max-steps '${{ inputs.max_steps }}' --max-samples '${{ inputs.max_samples }}' --max-length 128 --gradient-checkpointing
       - uses: actions/upload-artifact@v4
         with:
           name: qwen-lora-adapter-${{ github.run_number }}
